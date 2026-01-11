@@ -1,0 +1,238 @@
+<template>
+    <lightning-card>
+        <div class="styleApp">
+            <h1 class="slds-text-align-center">Body Fat Percentage Calculator</h1>
+            <template if:false={showUserForm}>
+                <template if:true={isFitnessInfo}>
+
+                    <div class="styleFitnessInfo">
+                        <div class="styleCenteredContainer">
+                            <ul style="list-style-type:disc">
+                                <li class="slds-var-m-bottom_medium">
+                                    <b>Hydration:</b>Aim for about 8-10 cups(64-80ounces) of
+                                    water daily ,but adhust based on your body's need ,climate,and actvity level.
+                                </li>
+                                <li class="slds-var-m-bottom_medium">
+                                    <b> Balanced Diet:</b> Include a variety of Fruits, vegetables, lean proteins whole
+                                    grains, and healthy fats in your meals.
+                                    Try to limit processed foods ,added sugars and excessive salt
+                                </li>
+
+                                <li class="slds-var-m-bottom_medium">
+                                    <b>Regular Exercise:</b>
+                                    Aim for at Leat 30 minutes of moderate exercise most days of the week.
+                                    This can be walking,jogging,cycling,or any activity you enjoy.
+                                </li>
+
+                                <li class="slds-var-m-bottom_medium">
+                                    <b>Adequate sleep:</b> Aim for 7-9 hour of Quality sleep each night to allow your
+                                    body to rest and recover.
+                                </li>
+
+                                <li class="slds-var-m-bottom_medium">
+                                    <b>Mindfulness and Relaxation:</b>Practice stress-relief techniques such as
+                                    meditation ,yoga or deep breathing exercises to manage stress levels.
+
+                                </li>
+
+                                <li class="slds-var-m-bottom_medium">
+                                    <b>Regular health Check-ups:</b>Schedule regular visits with your healthcare provide
+                                    for check-ups and screenings to maintain good health.
+                                </li>
+
+                                <li class="slds-var-m-bottom_medium">
+                                    <b>Limit Added Sugars and Processed Foods:</b> Reduce consumption of sugary
+                                    drinks,candies,processed sancks , and food high in added sugars .check food labels
+                                    for hidden sugars.
+                                </li>
+
+
+                            </ul>
+                        </div>
+                        <!-- need to ask one question slide no 44 6th point-->
+                        <div class="styleFitnessInfo">
+                            <button
+                                class="slds-button slds-button_neutral custom-button-info slds-align_absolute-center slds-var-m-bottom_large "
+                                onclick={submitBackHandler1}>Back
+                            </button>
+                        </div>
+                    </div>
+
+                </template>
+                <template if:false={isFitnessInfo}>
+                    <div class="slds-grid slds-gutters slds-align_absolute-center">
+                        <div class="slds-col styleInfo slds-m-right_medium">
+                            <h2>
+                                Why Body Fat Percentage Matters?
+                            </h2>
+                            <p class="slds-var-m-bottom_medium"> Body fat percentage is a key indicator of good health.A
+                                high body fat percentage may put youat a higher risk of lifestyle disease.</p>
+                            <h3 class="slds-text-color_error slds-text-heading_medium">
+                                Know Healthy Body Fat Percentage Ranges
+                            </h3>
+                            <p class="slds-var-m-bottom_medium">
+                                <b>For Men:</b> Generally, a healthy range for men is between 10-20% body fat
+                                Athletes might fall into the Lower end of this spectrum due to their training
+                            </p>
+                            <p class=" slds-var-m-bottom_medium">
+                                <b>For Women:</b>A healthy range for women tends to be slightly higher around 18-28%
+                                body fat.
+                                again, Athletes or those in exceptional fitness may fall below this range.
+                            </p>
+                            <button
+                                class="slds-button slds-button_netural slds-button_stretch slds-var-m-bottom_large  custom-button-info"
+                                onclick={submitFitnessInfoHandler}>
+                                Curious minds welcome! Lets talk about fitness.
+                            </button>
+                        </div>
+
+                        <div class="slds-col styleRectangle slds-m-left_medium">
+                            <template if:false={showResult}>
+                                <form onsubmit={submitHandler}>
+                                    <div class="slds-form-element slds-var-m-bottom_medium">
+                                        <!--Neck-->
+                                        <label class="slds-form-element__label slds-text-title_bold"
+                                            for="text-input-neck">
+                                            Neck (in cm)</label>
+                                        <div class="slds-form-element__control">
+                                            <input type="number" id="text-input-neck"
+                                                placeholder="Enter your neck in cm..." min="0" required
+                                                class="slds-input" name="neck" value={neck} onchange={inputHandler} />
+                                        </div>
+
+                                        <!--Waist-->
+                                        <label class="slds-form-element__label slds-text-title_bold"
+                                            for="text-input-waist">
+                                            Waist (in cm)</label>
+                                        <div class="slds-form-element__control">
+                                            <input type="number" id="text-input-waist"
+                                                placeholder="Enter your Waist in cm..." min="0" required
+                                                class="slds-input" name="waist" value={waist} onchange={inputHandler} />
+                                        </div>
+
+                                        <!--Height-->
+                                        <label class="slds-form-element__label slds-text-title_bold"
+                                            for="text-input-height">
+                                            Height (in cm)</label>
+                                        <div class="slds-form-element__control">
+                                            <input type="number" id="text-input-height"
+                                                placeholder="Enter your height in cm..." min="0" required
+                                                class="slds-input" name="height" value={height}
+                                                onchange={inputHandler} />
+                                        </div>
+
+                                        <!--Gender-->
+                                        <label class="slds-form-element__label slds-text-title_bold">
+                                            Gender </label>
+                                        <div class="slds-form-element__control">
+                                            <label class="slds-var-m-right_small">
+
+                                                <input type="radio" name="gender" value="male" required checked={isMale}
+                                                    onchange={handleGenderChange} /> Male
+                                            </label>
+
+                                            <label>
+
+                                                <input type="radio" name="gender" value="female" required
+                                                    checked={isFemale} onchange={handleGenderChange} /> Female
+                                            </label>
+                                        </div>
+
+                                        <template if:true={isFemale}>
+                                            <div class=" slds-form-elementsslds-var-m-bottom_medium">
+                                                <!--Hip-->
+                                                <label class="slds-form-element__label slds-text-title_bold"
+                                                    for="text-input-hip">
+                                                    Hip (in cm) Only for Women</label>
+                                                <div class="slds-form-element__control">
+                                                    <input type="number" id="text-input-hip"
+                                                        placeholder="Enter your hip in cm..." min="0" required
+                                                        class="slds-input" name="hip" value={hip}
+                                                        onchange={inputHandler} />
+                                                </div>
+                                            </div>
+
+                                        </template>
+                                        <br>
+                                        <button
+                                            class="slds-button slds-button_neutral slds-button_stretch slds-var-m-button_large custom-button">Calculate
+
+                                        </button>
+
+
+
+
+                                    </div>
+
+
+                                </form>
+
+                            </template>
+                            <div if:true={showResult}>
+                                <h2>
+                                    <br>
+                                    <br>
+                                    <br>
+                                    Your body Fat percentage is :{bodyFatPercentage}
+                                </h2>
+                                <button
+                                    class="slds-button slds-button_neutral slds-button_stretch slds-var-m-bottom_large slds-var-m-top_large custom-button"
+                                    onclick={submitBackHandler2}>Recompute
+
+                                </button>
+                                <button
+                                    class="slds-button slds-button_neutral slds-button_stretch slds-var-m-bottom_large slds-var-m-top_large custom-button"
+                                    onclick={getEmailReport}>
+                                    Get Report on Email Now!
+                                </button>
+
+                            </div>
+
+
+
+                        </div>
+
+                    </div>
+
+
+                </template>
+
+            </template>
+            <template if:true={showUserForm}>
+                <div class="styleFitnessInfo">
+                    <lightning-record-edit-form object-api-name={objectApiName} record-id={recordId}
+                        onsuccess={handleFormSuccess} onsubmit={handleSubmit}>
+
+                        <lightning-input-field field-name={firstName}>
+                        </lightning-input-field>
+                        <lightning-input-field field-name={lastName}>
+                        </lightning-input-field>
+                        <lightning-input-field field-name={email}>
+                        </lightning-input-field>
+                        <lightning-input-field field-name={userBodyFatPercentage} value={emailBodyFatPercentage}>
+                        </lightning-input-field>
+
+                        <lightning-button
+                            class="slds-button slds-button_neutral custom-button-info slds-align_absolute-center slds-var-m-bottom_large"
+                            type="submit" name="save" label="Submit"></lightning-button>
+                        <lightning-button class="slds-button slds-align_absolute-center slds-var-m-bottom_large"
+                            variant="brand" label="Back" onclick={submitBackHandler}></lightning-button>
+
+                    </lightning-record-edit-form>
+
+                </div>
+
+            </template>
+
+            <footer class="slds-p-around_medium slds text-align_center slds-align_absolute-center">
+                <div class="footer">
+
+                    <p>&copy;2025 Premium Learning Pvt Ltd All Rights Reserved.</p>
+                    <p>Discover more projects with us!</p>
+                </div>
+            </footer>
+
+
+        </div>
+    </lightning-card>
+</template>

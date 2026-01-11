@@ -1,0 +1,122 @@
+:host {
+    --light-white: #fafafa;
+    --light-sea-grean: #20b2aa;
+    --dark-cyan: #008b8b;
+    --size-16: 16px;
+    --size-14: 14px;
+    --size-12: 12px;
+    --size-26: 26px;
+
+
+}
+
+.styleApp {
+    background-image: url("/sfsites/c/resource/bodyFatPercentage");
+    height: 100vh;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+}
+
+.styleFitnessInfo {
+    background-color: var(--light-sea-grean);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/*   slide 52 point 9 doubt */
+.styleCenteredContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--size-16);
+    font-size: var(--size-14);
+
+
+}
+
+.custom-button-info {
+    background-color: var(--dark-cyan);
+    font-size: 18px;
+    padding: var(--size-12);
+    border-color: var(--dark-cyan);
+    color: var(--light-white);
+    
+
+
+}
+
+.styleRectangle {
+
+    max-width: 420px;
+    max-height: 600px;
+    min-height: 500px;
+    text-align: center;
+    background-color: var(--dark-cyan);
+    color: var(--light-white);
+    padding: var(--size-16);
+    border-radius: 38px;
+}
+
+h1 {
+    font-size: 50px;
+    font-weight: bold;
+    color: var(--light-white);
+    ;
+    padding: 20px 0;
+    text-align: center;
+
+
+}
+
+h2 {
+    font-size: var(--size-26);
+    font-weight: 600;
+    color: #00008B;
+}
+
+h3 {
+    font-weight: 700;
+}
+
+.styleInfo {
+    max-width: 420px;
+    max-height: 600px;
+    min-height: 500px;
+    background-color: var(--dark-cyan);
+    /*#20b2aa; */
+    padding: var(--size-16);
+    border-radius: 38px;
+    font-size: var(--size-14);
+    text-align: center;
+}
+
+label {
+    font-size: 20px;
+    color: var(--light-white);
+    ;
+
+}
+
+input {
+
+    padding: 8px;
+    font-size: 16;
+}
+
+.custom-button {
+    background-color: var(--light-sea-grean);
+    font-size: 24px;
+    padding: var(--size-12);
+    border-color: var(--light-sea-grean);
+    color: var(--light-white);
+    ;
+}
+
+footer {
+    width: 500px;
+    height: 50px;
+    text-align: center;
+    background: #fff;
+}
